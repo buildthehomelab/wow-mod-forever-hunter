@@ -73,6 +73,7 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuraEffects.h"
+#include "SpellHistory.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
@@ -82,6 +83,7 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <list>
 #include <vector>
@@ -278,7 +280,7 @@ namespace
         data << uint8(SPELL_COOLDOWN_FLAG_NONE);
         for (uint32 spellId : spells)
         {
-            player->AddSpellCooldown(spellId, 0, config.hawkCooldown);
+            player->GetSpellHistory()->AddCooldown(spellId, 0, std::chrono::milliseconds(config.hawkCooldown));
             data << uint32(spellId);
             data << uint32(config.hawkCooldown);
         }
